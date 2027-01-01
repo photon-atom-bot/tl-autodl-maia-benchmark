@@ -20,3 +20,11 @@ Use this skill when working in `photon-atom-bot/tl-autodl-maia-benchmark`, a con
 - Do not invent commands, inputs, APIs, workflow availability, implementation behavior, or validation results not supported by repository documentation or inspected files.
 - Do not claim that compiling syntax proves that a benchmark runs correctly, performs well, or works on MAIA-300 hardware.
 - Do not silently change the manual-dispatch gate, reference pinning, or validation scope.
+
+## Zenith Training and Brainwave Inference Context
+
+- Perform model training locally in the configured Zenith environment. Project Brainwave is an FPGA target for inference with an already-trained model; it is not a training accelerator.
+- Keep training, model conversion/compatibility, and inference/deployment as separate stages. Treat Brainwave as a possible inference destination only after training has produced an identified artifact.
+- Do not assume a Zenith runner, hardware details, commands, data or artifact paths, resource limits, Brainwave model format, compiler/runtime, endpoint, service, or credentials. Follow only configuration documented in the project or explicitly supplied by the user; identify missing requirements instead of guessing.
+- Do not start or resume training, consume compute, incur costs, deploy, or invoke inference unless explicitly requested and the relevant authorized configuration is available. Do not claim target compatibility or successful execution without validation evidence.
+- Protect datasets, checkpoints, model artifacts, and credentials; keep them in authorized locations, preserve existing outputs, and respect applicable data/model licenses and approvals.
